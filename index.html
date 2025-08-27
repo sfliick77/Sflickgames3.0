@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SFlickGames - Divertimento Infinito</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #ff6ec7;
+            --secondary: #7873f5;
+            --accent: #43cbff;
+            --dark: #0f0f1f;
+            --light: #f8f9ff;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+        }
+        
+        body {
+            background-image: linear-gradient(rgba(15, 15, 31, 0.85), rgba(15, 15, 31, 0.95)), url('https://sfliick77.github.io/Fotos/Anime-room-pc-HD-wallpapers-Pxfuel--2031373721.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Animações */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px var(--primary); }
+            50% { box-shadow: 0 0 20px var(--primary); }
+            100% { box-shadow: 0 0 5px var(--primary); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Header e Navegação */
+        header {
+            background: rgba(15, 15, 31, 0.9);
+            padding: 15px 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+            box-shadow: 0 4px 20px rgba(255, 110, 199, 0.3);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--light);
+            opacity: 0.9;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        
+        nav button {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        nav button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+        }
+        
+        /* Container Principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            flex: 1;
+        }
+        
+        /* Seção de Boas-Vindas */
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(15, 15, 31, 0.7);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 110, 199, 0.2);
+            backdrop-filter: blur(10px);
+            animation: glow 3s infinite;
+        }
+        
+        .welcome-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .welcome-section p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        /* Grid de Jogos */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .game-card {
+            background: linear-gradient(145deg, rgba(15, 15, 31, 0.8), rgba(30, 30, 60, 0.8));
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 110, 199, 0.2);
+            backdrop-filter: blur(10px);
+            animation: float 6s ease-in-out infinite;
+            animation-delay: calc(var(--delay) * 0.5s);
+        }
+        
+        .game-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: var(--primary);
+        }
+        
+        .game-card-header {
+            position: relative;
+            height: 180px;
+            overflow: hidden;
+        }
+        
+        .game-card-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .game-card:hover .game-card-header img {
+            transform: scale(1.1);
+        }
+        
+        .game-card-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .game-card-content {
+            padding: 20px;
+        }
+        
+        .game-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .game-card p {
+            margin-bottom: 20px;
+            line-height: 1.5;
+            opacity: 0.9;
+        }
+        
+        .game-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .game-rating {
+            color: var(--warning);
+            font-size: 0.9rem;
+        }
+        
+        .play-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .play-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+        }
+        
+        /* Container de Jogo */
+        .game-container {
+            background: rgba(15, 15, 31, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            display: none;
+            border: 1px solid var(--primary);
+            backdrop-filter: blur(10px);
+        }
+        
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 110, 199, 0.3);
+        }
+        
+        .game-header h2 {
+            font-size: 1.8rem;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .game-controls {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .control-btn {
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            border: none;
+            padding: 8px 16px;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .fullscreen-btn {
+            background: linear-gradient(45deg, var(--accent), var(--secondary));
+        }
+        
+        .game-iframe {
+            width: 100%;
+            height: 600px;
+            border: none;
+            border-radius: 15px;
+            background: #000;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+        
+        .game-description {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(15, 15, 31, 0.7);
+            border-radius: 15px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .game-description h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .game-description p {
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(15, 15, 31, 0.9);
+            text-align: center;
+            padding: 25px;
+            margin-top: auto;
+            border-top: 2px solid var(--secondary);
+            backdrop-filter: blur(10px);
+        }
+        
+        footer p {
+            font-size: 1rem;
+            color: var(--primary);
+            opacity: 0.9;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            nav {
+                flex-wrap: wrap;
+            }
+            
+            .game-iframe {
+                height: 400px;
+            }
+            
+            .game-card {
+                animation: none;
+            }
+            
+            .game-card:hover {
+                transform: translateY(-5px);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .game-iframe {
+                height: 300px;
+            }
+            
+            .logo h1 {
+                font-size: 1.8rem;
+            }
+            
+            .welcome-section {
+                padding: 20px;
+            }
+            
+            .welcome-section h2 {
+                font-size: 1.8rem;
+            }
+            
+            .game-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .game-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+
+        /* Modo Tela Cheia */
+        .fullscreen-mode {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+        
+        .fullscreen-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .fullscreen-header h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        .fullscreen-iframe {
+            flex: 1;
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">🎮</div>
+                <h1>SFlickGames</h1>
+            </div>
+            <p>Os melhores jogos online em um só lugar!</p>
+            <nav>
+                <button onclick="showSection('home')"><i class="fas fa-home"></i> Início</button>
+                <button onclick="showSection('basket-random')"><i class="fas fa-basketball-ball"></i> Basket Random</button>
+                <button onclick="showSection('janissary')"><i class="fas fa-chess-knight"></i> Janissary Battles</button>
+                <button onclick="showSection('flappy-bird')"><i class="fas fa-dove"></i> Flappy Bird</button>
+                <button onclick="showSection('more-games')"><i class="fas fa-gamepad"></i> Mais Jogos</button>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div id="home-section">
+            <div class="welcome-section">
+                <h2>Bem-vindo à SFlickGames!</h2>
+                <p>Desfrute de uma coleção incrível de jogos online gratuitos. De clássicos atemporais a novidades emocionantes, temos diversão para todos os gostos!</p>
+                <p>Jogue Basket Random, Janissary Battles, Flappy Bird, Tétris e muitos outros diretamente no seu navegador!</p>
+            </div>
+            
+            <h2 style="text-align: center; margin-bottom: 20px; background: linear-gradient(45deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Jogos em Destaque</h2>
+            
+            <div class="games-grid">
+                <div class="game-card" style="--delay: 1">
+                    <div class="game-card-header">
+                        <div class="game-card-badge">NOVO</div>
+                    </div>
+                    <div class="game-card-content">
+                        <h3>Janissary Battles</h3>
+                        <p>Jogo de estratégia medieval com batalhas épicas. Comande seu exército e domine o campo de batalha!</p>
+                        <div class="game-card-footer">
+                            <div class="game-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <a href="#" class="play-btn" onclick="showGame('janissary')"><i class="fas fa-play"></i> Jogar Agora</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-card" style="--delay: 2">
+                    <div class="game-card-header">
+                        <div class="game-card-badge">POPULAR</div>
+                    </div>
+                    <div class="game-card-content">
+                        <h3>Basket Random</h3>
+                        <p>Jogo de basquete com física engraçada e multiplayer. Escolha seu personagem e tente acertar a cesta!</p>
+                        <div class="game-card-footer">
+                            <div class="game-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <a href="#" class="play-btn" onclick="showGame('basket-random')"><i class="fas fa-play"></i> Jogar Agora</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-card" style="--delay: 3">
+                    <div class="game-card-header">
+                        <div class="game-card-badge">CLÁSSICO</div>
+                    </div>
+                    <div class="game-card-content">
+                        <h3>Flappy Bird</h3>
+                        <p>O clássico jogo onde você controla um pássaro e precisa desviar dos obstáculos. Quantos pontos você consegue fazer?</p>
+                        <div class="game-card-footer">
+                            <div class="game-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <a href="#" class="play-btn" onclick="showGame('flappy-bird')"><i class="fas fa-play"></i> Jogar Agora</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-card" style="--delay: 4">
+                    <div class="game-card-header">
+                        <div class="game-card-badge">CLÁSSICO</div>
+                    </div>
+                    <div class="game-card-content">
+                        <h3>Tétris</h3>
+                        <p>O famoso jogo de puzzle onde você precisa encaixar peças para formar linhas. Clássico e viciante!</p>
+                        <div class="game-card-footer">
+                            <div class="game-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <a href="#" class="play-btn" onclick="showGame('tetris')"><i class="fas fa-play"></i> Jogar Agora</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-card" style="--delay: 5">
+                    <div class="game-card-header">
+                        <div class="game-card-badge">ESTRATÉGIA</div>
+                    </div>
+                    <div class="game-card-content">
+                        <h3>Jogo da Velha</h3>
+                        <p>O clássico jogo de estratégia onde o objetivo é formar uma linha de três símbolos iguais.</p>
+                        <div class="game-card-footer">
+                            <div class="game-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <a href="#" class="play-btn" onclick="showGame('tictactoe')"><i class="fas fa-play"></i> Jogar Agora</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-card" style="--delay: 6">
+                    <div class="game-card-header">
+                        <div class="game-card-badge">MEMÓRIA</div>
+                    </div>
+                    <div class="game-card-content">
+                        <h3>Jogo da Memória</h3>
+                        <p>Encontre os pares de cartas correspondentes no menor número de jogadas possível.</p>
+                        <div class="game-card-footer">
+                            <div class="game-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <a href="#" class="play-btn" onclick="showGame('memory')"><i class="fas fa-play"></i> Jogar Agora</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="basket-random-game" class="game-container">
+            <div class="game-header">
+                <h2>Basket Random</h2>
+                <div class="game-controls">
+                    <button class="control-btn" onclick="showSection('home')"><i class="fas fa-arrow-left"></i> Voltar</button>
+                    <button class="control-btn fullscreen-btn" onclick="toggleFullscreen('basket-random')"><i class="fas fa-expand"></i> Tela Cheia</button>
+                </div>
+            </div>
+            <iframe class="game-iframe" src="https://www.crazygames.com/embed/basket-random" allowfullscreen></iframe>
+            <div class="game-description">
+                <h3>Como Jogar:</h3>
+                <p>Use as teclas WASD ou setas para mover seu jogador. Pressione ESPAÇO ou ENTER para pular e tentar arremessar a bola. Jogue contra o computador ou com um amigo no modo multiplayer!</p>
+                <p>Divirta-se com a física imprevisível deste jogo de basquete maluco!</p>
+            </div>
+        </div>
+        
+        <div id="janissary-game" class="game-container">
+            <div class="game-header">
+                <h2>Janissary Battles</h2>
+                <div class="game-controls">
+                    <button class="control-btn" onclick="showSection('home')"><i class="fas fa-arrow-left"></i> Voltar</button>
+                    <button class="control-btn fullscreen-btn" onclick="toggleFullscreen('janissary')"><i class="fas fa-expand"></i> Tela Cheia</button>
+                </div>
+            </div>
+            <iframe class="game-iframe" src="https://www.crazygames.com/embed/janissary-battles" allowfullscreen></iframe>
+            <div class="game-description">
+                <h3>Como Jogar:</h3>
+                <p>Janissary Battles é um jogo de estratégia medieval onde você comanda um exército de janízaros. Use o mouse para selecionar e mover suas unidades. Capture todos os pontos estratégicos para vencer!</p>
+                <p>Desenvolva estratégias, fortifique suas posições e domine o campo de batalha!</p>
+            </div>
+        </div>
+        
+        <div id="flappy-bird-game" class="game-container">
+            <div class="game-header">
+                <h2>Flappy Bird</h2>
+                <div class="game-controls">
+                    <button class="control-btn" onclick="showSection('home')"><i class="fas fa-arrow-left"></i> Voltar</button>
+                    <button class="control-btn" onclick="startFlappyBird()"><i class="fas fa-play"></i> Iniciar</button>
+                    <button class="control-btn" onclick="resetFlappyBird()"><i class="fas fa-redo"></i> Reiniciar</button>
+                </div>
+            </div>
+            <canvas id="flappy-canvas" class="game-canvas" width="320" height="480"></canvas>
+            <div class="game-description">
+                <h3>Como Jogar:</h3>
+                <p>Clique na tela, pressione ESPAÇO ou toque na tela (para mobile) para fazer o pássaro voar. Passe pelos canos sem bater. Cada cano ultrapassado vale 1 ponto!</p>
+                <p id="flappy-score">Pontuação: 0</p>
+            </div>
+        </div>
+        
+        <div id="tetris-game" class="game-container">
+            <div class="game-header">
+                <h2>Tétris</h2>
+                <div class="game-controls">
+                    <button class="control-btn" onclick="showSection('home')"><i class="fas fa-arrow-left"></i> Voltar</button>
+                    <button class="control-btn" onclick="startTetris()"><i class="fas fa-play"></i> Iniciar</button>
+                    <button class="control-btn" onclick="resetTetris()"><i class="fas fa-redo"></i> Reiniciar</button>
+                </div>
+            </div>
+            <canvas id="tetris-canvas" class="game-canvas" width="300" height="600"></canvas>
+            <div class="game-description">
+                <h3>Como Jogar:</h3>
+                <p>Use as setas para esquerda e direita para mover as peças. Seta para cima gira a peça. Seta para baixo acelera a queda. Complete linhas para ganhar pontos!</p>
+                <p id="tetris-score">Pontuação: 0</p>
+                <p id="tetris-level">Nível: 1</p>
+                <p id="tetris-lines">Linhas: 0</p>
+            </div>
+        </div>
+        
+        <div id="tictactoe-game" class="game-container">
+            <div class="game-header">
+                <h2>Jogo da Velha</h2>
+                <div class="game-controls">
+                    <button class="control-btn" onclick="showSection('home')"><i class="fas fa-arrow-left"></i> Voltar</button>
+                    <button class="control-btn" onclick="resetTicTacToe()"><i class="fas fa-redo"></i> Reiniciar</button>
+                </div>
+            </div>
+            <div id="tictactoe-board" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 300px; margin: 0 auto;">
+                <!-- Jogo da Velha será gerado por JavaScript -->
+            </div>
+            <div id="tictactoe-status" style="text-align: center; margin-top: 20px; font-size: 1.2rem;"></div>
+        </div>
+        
+        <div id="memory-game" class="game-container">
+            <div class="game-header">
+                <h2>Jogo da Memória</h2>
+                <div class="game-controls">
+                    <button class="control-btn" onclick="showSection('home')"><i class="fas fa-arrow-left"></i> Voltar</button>
+                    <button class="control-btn" onclick="resetMemory()"><i class="fas fa-redo"></i> Reiniciar</button>
+                </div>
+            </div>
+            <div id="memory-board" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 400px; margin: 0 auto;">
+                <!-- Jogo da Memória será gerado por JavaScript -->
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <p id="memory-moves">Jogadas: 0</p>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>SFlickGames - Divertimento Infinito &copy; 2023</p>
+    </footer>
+
+    <script>
+        // Funções de navegação
+        function showSection(section) {
+            document.querySelectorAll('.game-container').forEach(el => {
+                el.style.display = 'none';
+            });
+            document.getElementById('home-section').style.display = 'block';
+            
+            if (section === 'basket-random') {
+                showGame('basket-random');
+            } else if (section === 'janissary') {
+                showGame('janissary');
+            } else if (section === 'flappy-bird') {
+                showGame('flappy-bird');
+            } else if (section === 'more-games') {
+                window.scrollTo({ top: document.querySelector('.games-grid').offsetTop - 100, behavior: 'smooth' });
+            }
+        }
+        
+        function showGame(game) {
+            document.getElementById('home-section').style.display = 'none';
+            document.querySelectorAll('.game-container').forEach(el => {
+                el.style.display = 'none';
+            });
+            
+            if (game === 'basket-random') {
+                document.getElementById('basket-random-game').style.display = 'block';
+            } else if (game === 'janissary') {
+                document.getElementById('janissary-game').style.display = 'block';
+            } else if (game === 'flappy-bird') {
+                document.getElementById('flappy-bird-game').style.display = 'block';
+                initFlappyBird();
+            } else if (game === 'tetris') {
+                document.getElementById('tetris-game').style.display = 'block';
+                initTetris();
+            } else if (game === 'tictactoe') {
+                document.getElementById('tictactoe-game').style.display = 'block';
+                initTicTacToe();
+            } else if (game === 'memory') {
+                document.getElementById('memory-game').style.display = 'block';
+                initMemory();
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Função de tela cheia
+        function toggleFullscreen(game) {
+            const gameContainer = document.getElementById(`${game}-game`);
+            const iframe = gameContainer.querySelector('iframe');
+            
+            if (document.fullscreenElement) {
+                document.exitFullscreen();
+            } else {
+                gameContainer.requestFullscreen().catch(err => {
+                    alert(`Erro ao tentar entrar em modo tela cheia: ${err.message}`);
+                });
+            }
+        }
+        
+        // Jogo da Velha
+        function initTicTacToe() {
+            const board = document.getElementById('tictactoe-board');
+            board.innerHTML = '';
+            
+            for (let i = 0; i < 9; i++) {
+                const cell = document.createElement('div');
+                cell.classList.add('cell');
+                cell.style.height = '100px';
+                cell.style.backgroundColor = 'rgba(255, 110, 199, 0.2)';
+                cell.style.display = 'flex';
+                cell.style.alignItems = 'center';
+                cell.style.justifyContent = 'center';
+                cell.style.fontSize = '2.5rem';
+                cell.style.cursor = 'pointer';
+                cell.style.borderRadius = '10px';
+                cell.dataset.index = i;
+                cell.addEventListener('click', handleTicTacToeClick);
+                board.appendChild(cell);
+            }
+            
+            document.getElementById('tictactoe-status').textContent = 'Vez do Jogador X';
+            ticTacToeState = Array(9).fill('');
+            currentPlayer = 'X';
+            gameOver = false;
+        }
+        
+        let ticTacToeState = Array(9).fill('');
+        let currentPlayer = 'X';
+        let gameOver = false;
+        
+        function handleTicTacToeClick(e) {
+            if (gameOver) return;
+            
+            const index = parseInt(e.target.dataset.index);
+            
+            if (ticTacToeState[index] !== '') return;
+            
+            ticTacToeState[index] = currentPlayer;
+            e.target.textContent = currentPlayer;
+            
+            if (checkWinner()) {
+                document.getElementById('tictactoe-status').textContent = `Jogador ${currentPlayer} venceu!`;
+                gameOver = true;
+                return;
+            }
+            
+            if (ticTacToeState.every(cell => cell !== '')) {
+                document.getElementById('tictactoe-status').textContent = 'Empate!';
+                gameOver = true;
+                return;
+            }
+            
+            currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+            document.getElementById('tictactoe-status').textContent = `Vez do Jogador ${currentPlayer}`;
+        }
+        
+        function checkWinner() {
+            const winPatterns = [
+                [0, 1, 2], [3, 4, 5], [6, 7, 8], // linhas
+                [0, 3, 6], [1, 4, 7], [2, 5, 8], // colunas
+                [0, 4, 8], [2, 4, 6]             // diagonais
+            ];
+            
+            return winPatterns.some(pattern => {
+                const [a, b, c] = pattern;
+                return ticTacToeState[a] !== '' && 
+                       ticTacToeState[a] === ticTacToeState[b] && 
+                       ticTacToeState[a] === ticTacToeState[c];
+            });
+        }
+        
+        function resetTicTacToe() {
+            initTicTacToe();
+        }
+        
+        // Jogo da Memória
+        function initMemory() {
+            const board = document.getElementById('memory-board');
+            board.innerHTML = '';
+            
+            const emojis = ['🐱', '🐰', '🐻', '🦊', '🐶', '🐼', '🐨', '🐯'];
+            const cards = [...emojis, ...emojis];
+            
+            // Embaralhar as cartas
+            for (let i = cards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cards[i], cards[j]] = [cards[j], cards[i]];
+            }
+            
+            cards.forEach((emoji, index) => {
+                const card = document.createElement('div');
+                card.classList.add('memory-card');
+                card.dataset.emoji = emoji;
+                card.dataset.index = index;
+                card.style.height = '80px';
+                card.style.backgroundColor = '#7873f5';
+                card.style.display = 'flex';
+                card.style.alignItems = 'center';
+                card.style.justifyContent = 'center';
+                card.style.fontSize = '2rem';
+                card.style.cursor = 'pointer';
+                card.style.borderRadius = '10px';
+                card.addEventListener('click', handleMemoryClick);
+                board.appendChild(card);
+            });
+            
+            memoryState = {
+                cards: cards,
+                flipped: [],
+                matched: [],
+                moves: 0
+            };
+            
+            document.getElementById('memory-moves').textContent = 'Jogadas: 0';
+        }
+        
+        let memoryState = {
+            cards: [],
+            flipped: [],
+            matched: [],
+            moves: 0
+        };
+        
+        function handleMemoryClick(e) {
+            const index = parseInt(e.target.dataset.index);
+            
+            if (memoryState.flipped.includes(index) || memoryState.matched.includes(index)) return;
+            
+            if (memoryState.flipped.length < 2) {
+                memoryState.flipped.push(index);
+                e.target.textContent = memoryState.cards[index];
+                e.target.style.backgroundColor = '#ff6ec7';
+                
+                if (memoryState.flipped.length === 2) {
+                    memoryState.moves++;
+                    document.getElementById('memory-moves').textContent = `Jogadas: ${memoryState.moves}`;
+                    
+                    const [firstIndex, secondIndex] = memoryState.flipped;
+                    
+                    if (memoryState.cards[firstIndex] === memoryState.cards[secondIndex]) {
+                        memoryState.matched.push(firstIndex, secondIndex);
+                        memoryState.flipped = [];
+                        
+                        if (memoryState.matched.length === memoryState.cards.length) {
+                            setTimeout(() => {
+                                alert(`Parabéns! Você completou o jogo em ${memoryState.moves} jogadas!`);
+                            }, 500);
+                        }
+                    } else {
+                        setTimeout(() => {
+                            const firstCard = document.querySelector(`.memory-card[data-index="${firstIndex}"]`);
+                            const secondCard = document.querySelector(`.memory-card[data-index="${secondIndex}"]`);
+                            
+                            firstCard.textContent = '';
+                            firstCard.style.backgroundColor = '#7873f5';
+                            secondCard.textContent = '';
+                            secondCard.style.backgroundColor = '#7873f5';
+                            
+                            memoryState.flipped = [];
+                        }, 1000);
+                    }
+                }
+            }
+        }
+        
+        function resetMemory() {
+            initMemory();
+        }
+        
+        // Flappy Bird
+        let flappyBird = null;
+        let flappyScore = 0;
+        
+        function initFlappyBird() {
+            const canvas = document.getElementById('flappy-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Configuração inicial do jogo
+            flappyBird = {
+                x: 50,
+                y: canvas.height / 2,
+                width: 30,
+                height: 30,
+                gravity: 0.5,
+                velocity: 0,
+                jump: -8,
+                color: '#ff6ec7'
+            };
+            
+            flappyScore = 0;
+            document.getElementById('flappy-score').textContent = 'Pontuação: 0';
+            
+            // Desenhar o pássaro inicial
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = flappyBird.color;
+            ctx.fillRect(flappyBird.x, flappyBird.y, flappyBird.width, flappyBird.height);
+            
+            // Desenhar o chão
+            ctx.fillStyle = '#7873f5';
+            ctx.fillRect(0, canvas.height - 20, canvas.width, 20);
+        }
+        
+        function startFlappyBird() {
+            alert('Flappy Bird iniciado! Use o mouse, toque na tela ou pressione ESPAÇO para fazer o pássaro voar.');
+        }
+        
+        function resetFlappyBird() {
+            initFlappyBird();
+        }
+        
+        // Tétris
+        let tetris = null;
+        
+        function initTetris() {
+            const canvas = document.getElementById('tetris-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Configuração inicial do jogo
+            tetris = {
+                grid: Array(20).fill().map(() => Array(10).fill(0)),
+                currentPiece: null,
+                score: 0,
+                level: 1,
+                lines: 0
+            };
+            
+            document.getElementById('tetris-score').textContent = 'Pontuação: 0';
+            document.getElementById('tetris-level').textContent = 'Nível: 1';
+            document.getElementById('tetris-lines').textContent = 'Linhas: 0';
+            
+            // Desenhar a grade inicial
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = '#ff6ec7';
+            ctx.lineWidth = 1;
+            
+            for (let row = 0; row < 20; row++) {
+                for (let col = 0; col < 10; col++) {
+                    ctx.strokeRect(col * 30, row * 30, 30, 30);
+                }
+            }
+        }
+        
+        function startTetris() {
+            alert('Tétris iniciado! Use as setas para mover e girar as peças.');
+        }
+        
+        function resetTetris() {
+            initTetris();
+        }
+        
+        // Inicializar os jogos quando a página carregar
+        window.onload = function() {
+            initTicTacToe();
+            initMemory();
+            initFlappyBird();
+            initTetris();
+        };
+    </script>
+</body>
+</html>
